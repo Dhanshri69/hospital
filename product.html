@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IVR Appointment Booking | HIMSPro</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .product-hero {
+            padding: 180px 0 100px;
+            background: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-hero::after {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .breadcrumbs {
+            font-size: 0.95rem;
+            color: var(--dark-muted);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .hero-content h1 {
+            color: var(--dark);
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-content p {
+            color: var(--dark-muted);
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-video-section {
+            padding: 100px 0;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .product-video-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .product-video-section .subtitle {
+            color: var(--dark-muted);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            background: #000;
+            aspect-ratio: 16/9;
+            position: relative;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .benefits-section {
+            background: var(--light);
+            padding: 100px 0;
+        }
+
+        .benefits-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 80px;
+        }
+
+        .benefit-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .benefit-row.reverse {
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        .benefit-row.reverse .benefit-image {
+            order: 2;
+        }
+
+        .benefit-row.reverse .benefit-content {
+            order: 1;
+        }
+
+        .benefit-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .benefit-content p {
+            color: var(--dark-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .feature-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            background: var(--primary-light);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 992px) {
+
+            .hero-layout,
+            .benefit-row,
+            .benefit-row.reverse {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .benefit-row.reverse .benefit-image {
+                order: 1;
+            }
+
+            .benefit-row.reverse .benefit-content {
+                order: 2;
+            }
+
+            .feature-list {
+                text-align: left;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-hospital-user"></i> HIMS<span>Pro</span>
+            </a>
+            <div class="desktop-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html#features">Features</a></li>
+                    <li class="dropdown">
+                        <a href="index.html#products" class="dropbtn">Products <i class="fa-solid fa-chevron-down"
+                                style="font-size: 0.8em; margin-left: 4px;"></i></a>
+                        <div class="dropdown-content">
+                            <a href="product.html">Telemedicine Software</a>
+                            <a href="product.html">Appointment Booking Software with IVR Solutions</a>
+                            <a href="product.html">Appointment Scheduling Software</a>
+                            <a href="product.html">Medical Billing Software</a>
+                            <a href="product.html">Electronic Medical/Health Records</a>
+                            <a href="product.html">LIMS Software</a>
+                            <a href="product.html">Patient Appointment Reminders</a>
+                            <a href="product.html">Hospital Stock And Inventory Management</a>
+                            <a href="product.html">Pharmacy Management System</a>
+                            <a href="product.html">Patient Management System</a>
+                            <a href="product.html">Vaccination Management</a>
+                            <a href="product.html">Doctor Appointment App</a>
+                        </div>
+                    </li>
+                    <li><a href="index.html#modules">Modules</a></li>
+                    <li><a href="index.html#ai">AI Capabilities</a></li>
+                    <li><a href="index.html#pricing">Pricing</a></li>
+                </ul>
+                <a href="index.html#demo" class="btn btn-primary nav-btn">Get Free Demo</a>
+            </div>
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fa-solid fa-hospital"></i> HIMS<span>.</span>
+            </div>
+            <button class="close-menu-btn" id="closeMenuBtn" aria-label="Close Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html#features" class="mobile-link">Features</a></li>
+            <li class="mobile-dropdown">
+                <a href="#" class="mobile-link" id="mobileDropBtn"
+                    style="display: flex; justify-content: space-between; align-items: center;">Products <i
+                        class="fa-solid fa-chevron-down"></i></a>
+                <div class="mobile-dropdown-content" id="mobileDropContent">
+                    <a href="product.html" class="mobile-link">Telemedicine Software</a>
+                    <a href="product.html" class="mobile-link">Appointment Booking Software with IVR Solutions</a>
+                </div>
+            </li>
+            <li><a href="index.html#modules" class="mobile-link">Modules</a></li>
+            <li><a href="index.html#ai" class="mobile-link">AI Capabilities</a></li>
+            <li><a href="index.html#pricing" class="mobile-link">Pricing</a></li>
+        </ul>
+        <div class="mobile-menu-footer">
+            <a href="index.html#demo" class="btn btn-primary btn-block mobile-link" style="margin-top:0;">Get Free
+                Demo</a>
+        </div>
+    </div>
+
+    <!-- Product Hero -->
+    <section class="product-hero">
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <div class="breadcrumbs">
+                    <a href="index.html">Home</a> &nbsp; &gt; &nbsp; <a href="index.html#products">Products</a> &nbsp;
+                    &gt; &nbsp; <span>IVR Appointment Booking</span>
+                </div>
+                <h1>Appointment Booking<br>With IVR Solutions</h1>
+                <p>Get a dedicated number for your clinic! Patients can call 24x7 and book/cancel appointments
+                    automatically without you having to answer the call. Streamline your clinic's scheduling easily.</p>
+                <a href="index.html#demo" class="btn btn-primary">Try Free Demo</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173ff9e5fe3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                    alt="Doctor on phone booking appointment">
+            </div>
+        </div>
+    </section>
+
+    <!-- Content & Video -->
+    <section class="product-video-section">
+        <div class="container">
+            <h2>Watch How It Works</h2>
+            <p class="subtitle">Experience the easiest way for your patients to book appointments over a phone call.</p>
+
+            <div class="video-wrapper">
+                <video controls
+                    poster="https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="benefits-title">Key Benefits of IVR Add-on</h2>
+
+            <!-- Feature 1 -->
+            <div class="benefit-row">
+                <div class="benefit-image">
+                    <img src="https://images.unsplash.com/photo-1512314889357-e157c22f938d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Automated Scheduler">
+                </div>
+                <div class="benefit-content">
+                    <h3>Dedicated 24x7 Automated Schedule</h3>
+                    <p>Provide your patients with a dedicated phone number to call and instantly interact with a voice
+                        assistant to manage their bookings.</p>
+                    <ul class="feature-list">
+                        <li>Available 24/7 without need for human receptionist</li>
+                        <li>Automated voice guiding patients through dates and times</li>
+                        <li>Support for multiple languages</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="benefit-row reverse">
+                <div class="benefit-image">
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Real Time Calendar">
+                </div>
+                <div class="benefit-content">
+                    <h3>Real-Time Calendar Sync</h3>
+                    <p>You can easily setup your availability in a calendar and in real-time, it will be updated across
+                        all platforms preventing double bookings.</p>
+                    <ul class="feature-list">
+                        <li>Instant updates on doctor availability</li>
+                        <li>Sync with Web, Mobile and IVR</li>
+                        <li>Prevents scheduling conflicts instantly</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="benefit-row">
+                <div class="benefit-image">
+                    <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Notifications">
+                </div>
+                <div class="benefit-content">
+                    <h3>SMS &amp; Email Reminders</h3>
+                    <p>Reduce patient no-shows significantly by instantly communicating with them. Send booking
+                        confirmations, reschedule links and pre-visit reminders.</p>
+                    <ul class="feature-list">
+                        <li>Instant SMS confirmation upon booking</li>
+                        <li>Automated reminders 24-hours before appointment</li>
+                        <li>Easy cancellation links included in emails</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reusing Footer -->
+    <footer class="footer bg-dark">
+        <div class="footer-bottom bg-dark-deep" style="padding: 24px 0; text-align: center;">
+            <div class="container">
+                <p>&copy; 2026 HIMSPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
