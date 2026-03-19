@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Information Management System | HIMS</title>
+    <meta name="description"
+        content="Complete hospital automation, patient management, billing, and operations. Transform your hospital today.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#" onclick="showLandingPage(); return false;" class="logo">
+                <i class="fa-solid fa-hospital-user"></i> HIMS
+            </a>
+            <div class="desktop-menu">
+                <ul class="nav-links">
+                    <li><a href="#" onclick="goToLandingSection('features'); return false;">Features</a></li>
+
+                    <li><a href="#" onclick="goToLandingSection('modules'); return false;">Modules</a></li>
+                    <li><a href="#" onclick="goToLandingSection('ai'); return false;">AI Capabilities</a></li>
+
+                    <!-- ABHA Mega Dropdown -->
+                    <li class="dropdown mega-dropdown">
+                        <a href="#" class="dropbtn" onclick="return false;">ABHA <i class="fa-solid fa-chevron-down"
+                                style="font-size: 0.8rem; margin-top:2px;"></i></a>
+                        <div class="mega-menu">
+                            <div class="mega-cards-container">
+                                <!-- Card 1: ABDM -->
+                                <a href="#" class="mega-card" onclick="openFeatureModal('abdm'); return false;">
+                                    <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/abha/abdm.svg"
+                                        alt="ABDM" style="object-fit: contain; padding: 5px;">
+                                    <h4>ABDM</h4>
+                                    <p>India's digital health mission system</p>
+                                </a>
+                                <!-- Card 2: ABHA -->
+                                <a href="#" class="mega-card" onclick="openFeatureModal('abha'); return false;">
+                                    <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/abha/abha.svg"
+                                        alt="ABHA" style="object-fit: contain; padding: 5px;">
+                                    <h4>ABHA</h4>
+                                    <p>Create and manage health IDs</p>
+                                </a>
+                                <!-- Card 3: PMJAY -->
+                                <a href="#" class="mega-card" onclick="openFeatureModal('pmjay'); return false;">
+                                    <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/abha/pmjay.svg"
+                                        alt="PMJAY" style="object-fit: contain; padding: 5px;">
+                                    <h4>PMJAY</h4>
+                                    <p>Affordable health coverage scheme</p>
+                                </a>
+                                <!-- Card 4: DHIS -->
+                                <a href="#" class="mega-card" onclick="openFeatureModal('dhis'); return false;">
+                                    <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/abha/dhis.svg"
+                                        alt="DHIS" style="object-fit: contain; padding: 5px;">
+                                    <h4>DHIS</h4>
+                                    <p>Health data information system</p>
+                                </a>
+                            </div>
+                            <div class="mega-footer">
+                                <span>Have a look at our one-stop digital healthcare solution</span>
+                                <div class="mega-footer-actions">
+                                    <button class="btn btn-primary" onclick="goToLandingSection('demo');">Book A
+                                        Demo</button>
+                                    <button class="btn btn-outline" onclick="openBrochure();"
+                                        style="background: white; color: #1e3a8a; border: none;">Brochure</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li><a href="#" onclick="goToLandingSection('pricing'); return false;">Pricing</a></li>
+                </ul>
+                <a href="#" onclick="goToLandingSection('demo'); return false;" class="btn btn-primary nav-btn">Get Free
+                    Demo</a>
+            </div>
+
+            <!-- Hamburger Button -->
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fa-solid fa-hospital"></i> HIMS<span>.</span>
+            </div>
+            <button class="close-menu-btn" id="closeMenuBtn" aria-label="Close Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#" onclick="goToLandingSection('features'); return false;" class="mobile-link">Features</a>
+            </li>
+
+            <li><a href="#" onclick="goToLandingSection('modules'); return false;" class="mobile-link">Modules</a></li>
+            <li><a href="#" onclick="goToLandingSection('ai'); return false;" class="mobile-link">AI Capabilities</a>
+            </li>
+
+            <!-- ABHA Mega Dropdown Mobile -->
+            <li class="dropdown mega-dropdown" onclick="this.classList.toggle('active')">
+                <a href="#" class="mobile-link dropbtn" onclick="return false;"
+                    style="display:flex; justify-content:space-between;">ABHA <i class="fa-solid fa-chevron-down"
+                        style="font-size: 0.8rem; margin-top:5px;"></i></a>
+                <div class="mega-menu">
+                    <div class="mega-cards-container">
+                        <!-- Card 1: ABDM -->
+                        <a href="#" class="mega-card" onclick="openFeatureModal('abdm'); return false;">
+                            <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/abha/abdm.svg"
+                                alt="ABDM" style="object-fit: contain; padding: 5px;">
+                            <h4>ABDM</h4>
+                            <p>India's digital health mission system</p>
+                        </a>
+                        <!-- Card 2: ABHA -->
+                        <a href="#" class="mega-card" onclick="openFeatureModal('abha'); return false;">
+                            <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/abha/abha.svg"
+                                alt="ABHA" style="object-fit: contain; padding: 5px;">
+                            <h4>ABHA</h4>
+                            <p>Create and manage health IDs</p>
+                        </a>
+                        <!-- Card 3: PMJAY -->
+                        <a href="#" class="mega-card" onclick="openFeatureModal('pmjay'); return false;">
+                            <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/abha/pmjay.svg"
+                                alt="PMJAY" style="object-fit: contain; padding: 5px;">
+                            <h4>PMJAY</h4>
+                            <p>Affordable health coverage scheme</p>
+                        </a>
+                        <!-- Card 4: DHIS -->
+                        <a href="#" class="mega-card" onclick="openFeatureModal('dhis'); return false;">
+                            <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/abha/dhis.svg"
+                                alt="DHIS" style="object-fit: contain; padding: 5px;">
+                            <h4>DHIS</h4>
+                            <p>Health data information system</p>
+                        </a>
+                    </div>
+                    <div class="mega-footer">
+                        <span style="display:block; margin-bottom: 10px;">Our one-stop digital healthcare
+                            solution</span>
+                        <div class="mega-footer-actions" style="justify-content:center;">
+                            <button class="btn btn-primary"
+                                onclick="goToLandingSection('demo'); event.stopPropagation();" style="width: auto;">Book
+                                A Demo</button>
+                            <button class="btn btn-outline" onclick="event.stopPropagation(); openBrochure();"
+                                style="background: white; color: #1e3a8a; border: none; width: auto;">Brochure</button>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            <li><a href="#" onclick="goToLandingSection('pricing'); return false;" class="mobile-link">Pricing</a></li>
+        </ul>
+        <div class="mobile-menu-footer">
+            <a href="#" onclick="goToLandingSection('demo'); return false;"
+                class="btn btn-primary btn-block mobile-link" style="margin-top:0;">Get Free Demo</a>
+        </div>
+    </div>
+
+    <div id="main-landing-view">
+
+        <!-- Hero Section -->
+        <header class="hero" id="home">
+            <div class="hero-bg-orb"></div>
+            <div class="hero-bg-orb orb-2"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge">
+                        <i class="fa-solid fa-shield-halved"></i> Secure & Cloud-Based
+                    </div>
+                    <h1 class="hero-title"><span>Hospital Information</span><br>Management System</h1>
+                    <p class="hero-desc">Complete hospital automation. Streamline patient care, automate billing, and
+                        optimize operations with our state-of-the-art SaaS platform.</p>
+                    <div class="hero-actions">
+                        <a href="#" onclick="goToLandingSection('demo'); return false;"
+                            class="btn btn-primary btn-lg">Get Free Demo <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#" onclick="goToLandingSection('features'); return false;"
+                            class="btn btn-outline btn-lg">Explore Features</a>
+                    </div>
+                    <div class="trust-badges">
+                        <div class="trust-item"><i class="fa-solid fa-cloud"></i> Cloud-Native</div>
+                        <div class="trust-item"><i class="fa-solid fa-brain"></i> AI Intelligence</div>
+                        <div class="trust-item"><i class="fa-solid fa-lock"></i> HIPAA Compliant</div>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <div class="glass-card dashboard-preview">
+                        <!-- Referencing generated artifact directly -->
+                        <img src="file:///C:/Users/Admin/.gemini/antigravity/brain/75cf0b5e-c046-479b-b6dc-79e67bc79c35/hero_dashboard_ui_1773818446908.png"
+                            alt="Medical Dashboard" class="dashboard-img">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Why Choose Us -->
+        <section class="section bg-white" id="features">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="subtitle">Why Choose Us</span>
+                    <h2>Comprehensive Healthcare Solution</h2>
+                    <p>Everything you need to manage your hospital operations efficiently and securely.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card" onclick="openFeatureDetailModal('unified')" style="cursor: pointer;"
+                        onmouseover="this.style.borderColor='#2563eb';"
+                        onmouseout="this.style.borderColor='transparent';">
+                        <div class="icon-box"><i class="fa-solid fa-hospital"></i></div>
+                        <h3>Unified Solution</h3>
+                        <p>One platform to manage all hospital departments and workflows seamlessly.</p>
+                    </div>
+                    <div class="feature-card" onclick="openFeatureDetailModal('cloud')" style="cursor: pointer;"
+                        onmouseover="this.style.borderColor='#2563eb';"
+                        onmouseout="this.style.borderColor='transparent';">
+                        <div class="icon-box"><i class="fa-solid fa-cloud"></i></div>
+                        <h3>Cloud-Based System</h3>
+                        <p>Access your hospital data securely from anywhere, at any time with 99.9% uptime.</p>
+                    </div>
+                    <div class="feature-card" onclick="openFeatureDetailModal('crm')" style="cursor: pointer;"
+                        onmouseover="this.style.borderColor='#2563eb';"
+                        onmouseout="this.style.borderColor='transparent';">
+                        <div class="icon-box"><i class="fa-solid fa-users"></i></div>
+                        <h3>CRM & Patient Engagement</h3>
+                        <p>Build lasting relationships with patients through automated communication and portals.</p>
+                    </div>
+                    <div class="feature-card" onclick="openFeatureDetailModal('cost')" style="cursor: pointer;"
+                        onmouseover="this.style.borderColor='#2563eb';"
+                        onmouseout="this.style.borderColor='transparent';">
+                        <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Cost Efficient Operations</h3>
+                        <p>Reduce administrative overhead and optimize resource allocation automatically.</p>
+                    </div>
+                    <div class="feature-card" onclick="openFeatureDetailModal('secure')" style="cursor: pointer;"
+                        onmouseover="this.style.borderColor='#2563eb';"
+                        onmouseout="this.style.borderColor='transparent';">
+                        <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Secure Platform</h3>
+                        <p>Enterprise-grade security with role-based access control and data encryption.</p>
+                    </div>
+                    <div class="feature-card" onclick="openFeatureDetailModal('emr')" style="cursor: pointer;"
+                        onmouseover="this.style.borderColor='#2563eb';"
+                        onmouseout="this.style.borderColor='transparent';">
+                        <div class="icon-box"><i class="fa-solid fa-file-medical"></i></div>
+                        <h3>Integrated EMR/EHR</h3>
+                        <p>Complete electronic medical records seamlessly integrated with billing and pharmacy.</p>
+                    </div>
+                </div>
+                <!-- Products Section Removed as per User Request -->
+
+                <!-- Core Modules -->
+                <section class="section bg-light" id="modules">
+                    <div class="container">
+                        <div class="section-header">
+                            <span class="subtitle">System Modules</span>
+                            <h2>Core Hospital Modules</h2>
+                            <p>A complete suite of applications designed to modernize every aspect of healthcare
+                                delivery.</p>
+                        </div>
+
+                        <div class="modules-grid">
+                            <div class="module-card">
+                                <i class="fa-solid fa-user-doctor"></i>
+                                <h4>OPD Management</h4>
+                                <p>Streamline outpatient flow with easy registration and queue management.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-bed-pulse"></i>
+                                <h4>Ward & Bed Management</h4>
+                                <p>Real-time tracking of bed occupancy, transfers, and discharge planning.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-notes-medical"></i>
+                                <h4>Operation Theatre</h4>
+                                <p>Schedule surgeries, manage OT resources and track surgical notes.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-file-waveform"></i>
+                                <h4>EMR / EHR</h4>
+                                <p>Comprehensive patient history and clinical decision support system.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-microscope"></i>
+                                <h4>Laboratory (LIS)</h4>
+                                <p>Automated lab workflows from sample collection to report generation.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-file-invoice-dollar"></i>
+                                <h4>Billing & Insurance</h4>
+                                <p>Accurate charge capture, TPA management, and automated invoicing.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-briefcase-medical"></i>
+                                <h4>Pharmacy Management</h4>
+                                <p>Inventory control, e-prescriptions, and expiry tracking.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-users-gear"></i>
+                                <h4>HR & Payroll</h4>
+                                <p>Manage staff attendance, leave, performance and payroll processing.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-headset"></i>
+                                <h4>Help Desk System</h4>
+                                <p>Centralized ticket management, issue tracking, and SLA monitoring.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Features & EMR -->
+                <section class="section bg-dark text-white ai-section" id="ai">
+                    <div class="container">
+                        <div class="ai-grid">
+                            <div class="ai-content">
+                                <span class="subtitle accent-text">Artificial Intelligence</span>
+                                <h2>Next-Gen AI Capabilities</h2>
+                                <p class="mb-4">Harness the power of machine learning to predict patient inflow, analyze
+                                    records,
+                                    and automate routine tasks.</p>
+
+                                <ul class="feature-list">
+                                    <li><i class="fa-solid fa-circle-check text-accent"></i> Predictive analytics for
+                                        bed demand
+                                    </li>
+                                    <li><i class="fa-solid fa-circle-check text-accent"></i> AI-based EMR summarization
+                                    </li>
+                                    <li><i class="fa-solid fa-circle-check text-accent"></i> NLP voice-to-record
+                                        clinical notes
+                                    </li>
+                                    <li><i class="fa-solid fa-circle-check text-accent"></i> Intelligent discharge
+                                        planning
+                                        algorithms</li>
+                                    <li><i class="fa-solid fa-circle-check text-accent"></i> Automated security and
+                                        compliance
+                                        monitoring</li>
+                                </ul>
+                                <a href="#doctor-copilot" class="btn btn-primary mt-4"
+                                    onclick="document.getElementById('doctor-copilot').scrollIntoView({behavior: 'smooth'}); return false;">Learn
+                                    More</a>
+                            </div>
+                            <div class="ai-visual">
+                                <img src="file:///C:/Users/Admin/.gemini/antigravity/brain/75cf0b5e-c046-479b-b6dc-79e67bc79c35/emr_patient_ui_1773818490924.png"
+                                    alt="AI EMR Dashboard" class="ai-img glowing-border">
+                                <div class="floating-chart chart-1">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                    <div class="chart-info">
+                                        <span>Accuracy</span>
+                                        <strong>99.8%</strong>
+                                    </div>
+                                </div>
+                                <div class="floating-chart chart-2">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <div class="chart-info">
+                                        <span>Efficiency</span>
+                                        <strong>+40%</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Online Consultation & Telemedicine -->
+                <section class="section bg-white" id="telemedicine">
+                    <div class="container">
+                        <div class="split-layout">
+                            <div class="split-content">
+                                <span class="subtitle">Virtual Care</span>
+                                <h2>Integrated Telemedicine Platform</h2>
+                                <p class="mb-4">Extend your hospital's reach with secure, high-quality virtual
+                                    consultations.
+                                    Fully
+                                    integrated with your EMR.</p>
+                                <div class="icon-list">
+                                    <div class="icon-list-item">
+                                        <div class="icon-mini"><i class="fa-solid fa-video"></i></div>
+                                        <div>
+                                            <h5>HD Video Consultations</h5>
+                                            <p>Secure peer-to-peer video streaming integrated with patient records.</p>
+                                        </div>
+                                    </div>
+                                    <div class="icon-list-item">
+                                        <div class="icon-mini"><i class="fa-solid fa-calendar-check"></i></div>
+                                        <div>
+                                            <h5>Smart Scheduling</h5>
+                                            <p>Automated appointment booking and reminders via SMS/Email.</p>
+                                        </div>
+                                    </div>
+                                    <div class="icon-list-item">
+                                        <div class="icon-mini"><i class="fa-solid fa-file-signature"></i></div>
+                                        <div>
+                                            <h5>E-Prescriptions</h5>
+                                            <p>Digitally signed prescriptions sent directly to the pharmacy.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="split-visual video-mockup">
+                                <div class="video-container glass-card">
+                                    <div class="video-placeholder">
+                                        <i class="fa-solid fa-user-doctor"></i>
+                                        <div class="video-controls">
+                                            <i class="fa-solid fa-microphone"></i>
+                                            <i class="fa-solid fa-video"></i>
+                                            <i class="fa-solid fa-phone-slash end-call"></i>
+                                        </div>
+                                    </div>
+                                    <div class="patient-card-overlay">
+                                        <img src="https://i.pravatar.cc/100?img=47" alt="Patient" class="avatar">
+                                        <div class="patient-info">
+                                            <strong>Sarah Jenkins</strong>
+                                            <span>Upcoming: 10:30 AM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Billing & Finance -->
+                <section class="section bg-light" id="billing">
+                    <div class="container">
+                        <div class="split-layout reverse">
+                            <div class="split-content">
+                                <span class="subtitle">Revenue Cycle Management</span>
+                                <h2>Automated Billing & Finance</h2>
+                                <p class="mb-4">Prevent revenue leakage and streamline your financial operations with
+                                    real-time
+                                    analytics and automated insurance claims.</p>
+
+                                <ul class="feature-list no-bg">
+                                    <li><i class="fa-solid fa-check text-primary"></i> Automated charge capture across
+                                        departments
+                                    </li>
+                                    <li><i class="fa-solid fa-check text-primary"></i> Seamless insurance (TPA)
+                                        processing</li>
+                                    <li><i class="fa-solid fa-check text-primary"></i> Multi-gateway payment integration
+                                    </li>
+                                    <li><i class="fa-solid fa-check text-primary"></i> Real-time financial dashboard &
+                                        reports
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="split-visual shadow-image">
+                                <!-- Referencing generated artifact directly -->
+                                <img src="file:///C:/Users/Admin/.gemini/antigravity/brain/75cf0b5e-c046-479b-b6dc-79e67bc79c35/finance_dashboard_ui_1773818514790.png"
+                                    alt="Finance Dashboard" class="dashboard-img">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HR & Help Desk -->
+                <section class="section bg-white" id="operations">
+                    <div class="container">
+                        <div class="section-header text-center">
+                            <span class="subtitle">Internal Operations</span>
+                            <h2>Empower Your Workforce</h2>
+                            <p>Equip your staff with the tools they need to perform efficiently and maintain high
+                                service
+                                standards.
+                            </p>
+                        </div>
+
+                        <div class="two-col-grid">
+                            <div class="ops-card">
+                                <div class="ops-header">
+                                    <div class="ops-icon primary"><i class="fa-solid fa-users-viewfinder"></i></div>
+                                    <h3>HR & Payroll Management</h3>
+                                </div>
+                                <p>Comprehensive human resources management designed specifically for healthcare
+                                    organizations
+                                    with
+                                    complex shift requirements.</p>
+                                <ul class="feature-list small">
+                                    <li><i class="fa-solid fa-angle-right"></i> Advanced staff rostering and biometric
+                                        attendance
+                                    </li>
+                                    <li><i class="fa-solid fa-angle-right"></i> Automated payroll generation with
+                                        compliance
+                                    </li>
+                                    <li><i class="fa-solid fa-angle-right"></i> Performance evaluation and KPI tracking
+                                    </li>
+                                    <li><i class="fa-solid fa-angle-right"></i> Document management and credential
+                                        verification
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="ops-card">
+                                <div class="ops-header">
+                                    <div class="ops-icon secondary"><i class="fa-solid fa-headset"></i></div>
+                                    <h3>Integrated Help Desk</h3>
+                                </div>
+                                <p>Ensure smooth facility operations with a centralized ticket management system for IT,
+                                    maintenance, and administrative support.</p>
+                                <ul class="feature-list small">
+                                    <li><i class="fa-solid fa-angle-right"></i> Multi-channel ticket creation (Web, App,
+                                        Email)
+                                    </li>
+                                    <li><i class="fa-solid fa-angle-right"></i> Automated routing based on department
+                                        and
+                                        priority
+                                    </li>
+                                    <li><i class="fa-solid fa-angle-right"></i> SLA monitoring and escalation matrices
+                                    </li>
+                                    <li><i class="fa-solid fa-angle-right"></i> Comprehensive issue resolution analytics
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section> <!-- AI Doctor Copilot Section -->
+                <section class="section bg-dark text-white" id="doctor-copilot"
+                    style="position: relative; overflow: hidden; padding: 120px 0;">
+                    <!-- Futuristic Background Elements -->
+                    <div
+                        style="position: absolute; top: -100px; right: -100px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%); border-radius: 50%; z-index: 0;">
+                    </div>
+                    <div
+                        style="position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%); border-radius: 50%; z-index: 0;">
+                    </div>
+
+                    <div class="container" style="position: relative; z-index: 1;">
+                        <div class="section-header text-left" style="margin-bottom: 60px;">
+                            <span class="subtitle" style="color: var(--accent); letter-spacing: 2px;">Focus on Care, Not
+                                Clicks</span>
+                            <h2
+                                style="font-size: 3rem; background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px;">
+                                AI Doctor Copilot</h2>
+                            <p style="font-size: 1.2rem; color: #cbd5e1; max-width: 600px;">Experience the future of
+                                medical practice. Our intelligent assistant works silently in the background,
+                                eliminating paperwork and enhancing clinical decisions.</p>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 60px; align-items: center;">
+                            <!-- Left: Feature Cards -->
+                            <div style="flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 30px;">
+                                <!-- Copilot Feature 1 -->
+                                <div class="doctor-glass-card"
+                                    style="background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; display: flex; gap: 20px; align-items: flex-start; transition: all 0.4s ease;">
+                                    <div
+                                        style="width: 60px; height: 60px; min-width: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-microphone-lines"
+                                            style="font-size: 1.5rem; color: #10b981;"></i>
+                                    </div>
+                                    <div>
+                                        <h3 style="font-size: 1.3rem; color: white; margin-bottom: 10px;">Zero-Click
+                                            Dictation</h3>
+                                        <p style="color: #94a3b8; line-height: 1.6; font-size: 0.95rem;">Talk naturally
+                                            to patients; AI populates the EMR fields without typing.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Copilot Feature 2 -->
+                                <div class="doctor-glass-card"
+                                    style="background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; display: flex; gap: 20px; align-items: flex-start; transition: all 0.4s ease; transform: translateX(20px);">
+                                    <div
+                                        style="width: 60px; height: 60px; min-width: 60px; background: rgba(59, 130, 246, 0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-brain" style="font-size: 1.5rem; color: #3b82f6;"></i>
+                                    </div>
+                                    <div>
+                                        <h3 style="font-size: 1.3rem; color: white; margin-bottom: 10px;">Predictive
+                                            Diagnostics</h3>
+                                        <p style="color: #94a3b8; line-height: 1.6; font-size: 0.95rem;">Instantly flags
+                                            drug interactions and highlights abnormal lab trends.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Copilot Feature 3 -->
+                                <div class="doctor-glass-card"
+                                    style="background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; display: flex; gap: 20px; align-items: flex-start; transition: all 0.4s ease;">
+                                    <div
+                                        style="width: 60px; height: 60px; min-width: 60px; background: rgba(249, 115, 22, 0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-user-doctor"
+                                            style="font-size: 1.5rem; color: #f97316;"></i>
+                                    </div>
+                                    <div>
+                                        <h3 style="font-size: 1.3rem; color: white; margin-bottom: 10px;">Virtual Smart
+                                            Rounds</h3>
+                                        <p style="color: #94a3b8; line-height: 1.6; font-size: 0.95rem;">AI prepares a
+                                            30-sec summary briefing before entering any patient room.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Glowing Visual -->
+                            <div class="doctor-glass-card"
+                                style="flex: 1; min-width: 320px; position: relative; height: 100%; display: flex; align-items: center; justify-content: center;">
+                                <div
+                                    style="position: relative; width: 100%; max-width: 500px; padding-bottom: 100%; border-radius: 50%; background: radial-gradient(circle at center, rgba(59, 130, 246, 0.2) 0%, transparent 60%);">
+                                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80"
+                                        alt="Doctor Copilot UI"
+                                        style="position: absolute; top: 10%; left: 10%; width: 80%; height: 80%; object-fit: cover; border-radius: 50%; border: 4px solid rgba(255,255,255,0.1); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(59, 130, 246, 0.4); animation: float 6s ease-in-out infinite;">
+
+                                    <!-- Floating Badges -->
+                                    <div
+                                        style="position: absolute; top: 15%; right: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); padding: 10px 20px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; animation: float 7s ease-in-out infinite reverse;">
+                                        <div
+                                            style="width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981;">
+                                        </div>
+                                        <span style="color: white; font-size: 0.9rem; font-weight: 500;">Heart Rate
+                                            Stable</span>
+                                    </div>
+                                    <div
+                                        style="position: absolute; bottom: 20%; left: -5%; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); padding: 10px 20px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; animation: float 5s ease-in-out infinite;">
+                                        <i class="fa-solid fa-bolt" style="color: #f59e0b;"></i>
+                                        <span style="color: white; font-size: 0.9rem; font-weight: 500;">Vitals
+                                            Analyzed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section> <!-- End AI Doctor Copilot Section -->
+
+                <!-- Hospital Command Center Section -->
+                <section class="section" id="command-center"
+                    style="position: relative; overflow: hidden; padding: 140px 0; background-color: #f8fafc; background-image: radial-gradient(#cbd5e1 2px, transparent 2px); background-size: 30px 30px;">
+                    <div class="container" style="position: relative; z-index: 1;">
+                        <div class="section-header text-center" style="margin-bottom: 70px;">
+                            <span class="subtitle"
+                                style="color: #2563eb; letter-spacing: 2px; font-weight: 700; background: rgba(37, 99, 235, 0.1); padding: 5px 15px; border-radius: 20px;">Mission
+                                Control</span>
+                            <h2
+                                style="font-size: 3.5rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 20px;">
+                                Intelligent Command Center</h2>
+                            <p style="font-size: 1.25rem; color: #475569; max-width: 800px; margin: 0 auto;">A
+                                centralized, real-time pulse of your entire hospital. Identify bottlenecks instantly,
+                                allocate resources smartly, and scale your operations effortlessly.</p>
+                        </div>
+
+                        <!-- 3D Floating Dashboard UI Mockup -->
+                        <div class="command-dashboard"
+                            style="background: #ffffff; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 100px -15px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0,0,0,0.05); transform: perspective(1200px) rotateX(2deg) translateY(-10px); transition: transform 0.3s ease;">
+
+                            <!-- Dashboard Header -->
+                            <div
+                                style="background: #f1f5f9; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; gap: 15px;">
+                                <div style="display: flex; gap: 20px; align-items: center;">
+                                    <div style="display: flex; gap: 8px;">
+                                        <div
+                                            style="width: 14px; height: 14px; border-radius: 50%; background: #ef4444; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                                        </div>
+                                        <div
+                                            style="width: 14px; height: 14px; border-radius: 50%; background: #f59e0b; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                                        </div>
+                                        <div
+                                            style="width: 14px; height: 14px; border-radius: 50%; background: #22c55e; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                                        </div>
+                                    </div>
+                                    <h4
+                                        style="color: #1e293b; font-size: 1.15rem; margin: 0; font-weight: 700; font-family: 'Inter', sans-serif;">
+                                        Live Operations Desk</h4>
+                                </div>
+                                <div
+                                    style="display: flex; align-items: center; gap: 8px; color: #ffffff; font-weight: 600; font-size: 0.85rem; background: #ef4444; padding: 6px 14px; border-radius: 20px; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);">
+                                    <span
+                                        style="display: inline-block; width: 6px; height: 6px; background: #ffffff; border-radius: 50%; animation: pulse 1s infinite;"></span>
+                                    ON THE FLOOR
+                                </div>
+                            </div>
+
+                            <!-- High-Contrast Top Metrics Grid -->
+                            <div
+                                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); border-bottom: 1px solid #f1f5f9;">
+                                <!-- Metric 1: Beds -->
+                                <div
+                                    style="padding: 40px; border-right: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; text-align: center;">
+                                    <div
+                                        style="width: 60px; height: 60px; margin: 0 auto 20px; background: #eff6ff; color: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                        <i class="fa-solid fa-bed-pulse"></i>
+                                    </div>
+                                    <h3 class="cmd-counter" data-target="142"
+                                        style="font-size: 3.5rem; color: #0f172a; margin: 0; font-weight: 800; line-height: 1;">
+                                        0</h3>
+                                    <p
+                                        style="color: #64748b; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;">
+                                        ICU Beds Occupied</p>
+                                    <div
+                                        style="margin-top: 20px; padding: 10px; border-radius: 8px; background: #f0fdf4; color: #16a34a; font-weight: 600; font-size: 0.9rem;">
+                                        +8 Beds Available (Optimal)</div>
+                                </div>
+
+                                <!-- Metric 2: Wait Times -->
+                                <div style="padding: 40px; border-right: 1px solid #f1f5f9; text-align: center;">
+                                    <div
+                                        style="width: 60px; height: 60px; margin: 0 auto 20px; background: #fef2f2; color: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                        <i class="fa-solid fa-stopwatch"></i>
+                                    </div>
+                                    <div
+                                        style="display: flex; align-items: baseline; justify-content: center; gap: 5px;">
+                                        <h3 class="cmd-counter" data-target="12"
+                                            style="font-size: 3.5rem; color: #0f172a; margin: 0; font-weight: 800; line-height: 1;">
+                                            0</h3>
+                                        <span style="font-size: 1.5rem; color: #94a3b8; font-weight: 700;">min</span>
+                                    </div>
+                                    <p
+                                        style="color: #64748b; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;">
+                                        Avg ER Wait Time</p>
+                                    <div
+                                        style="margin-top: 20px; padding: 10px; border-radius: 8px; background: #fffbeb; color: #d97706; font-weight: 600; font-size: 0.9rem;">
+                                        Traffic Spike Predicted at 6 PM</div>
+                                </div>
+
+                                <!-- Metric 3: Revenue -->
+                                <div style="padding: 40px; border-bottom: 1px solid #f1f5f9; text-align: center;">
+                                    <div
+                                        style="width: 60px; height: 60px; margin: 0 auto 20px; background: #f0fdf4; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                                    </div>
+                                    <div
+                                        style="display: flex; align-items: baseline; justify-content: center; gap: 5px;">
+                                        <span style="font-size: 2rem; color: #16a34a; font-weight: 800;">₹</span>
+                                        <h3 class="cmd-counter" data-target="458"
+                                            style="font-size: 3.5rem; color: #0f172a; margin: 0; font-weight: 800; line-height: 1;">
+                                            0</h3>
+                                        <span style="font-size: 1.5rem; color: #94a3b8; font-weight: 700;">K</span>
+                                    </div>
+                                    <p
+                                        style="color: #64748b; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;">
+                                        Today's Revenue</p>
+                                    <div
+                                        style="margin-top: 20px; padding: 10px; border-radius: 8px; background: #f0fdf4; color: #16a34a; font-weight: 600; font-size: 0.9rem;">
+                                        <i class="fa-solid fa-arrow-up"></i> +14% vs Yesterday
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Modern Soft Graph Visual -->
+                            <div style="padding: 40px; background: #ffffff;">
+                                <h5
+                                    style="color: #0f172a; margin-bottom: 25px; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between;">
+                                    <span>Live Department Traffic</span>
+                                    <span
+                                        style="font-size: 0.85rem; font-weight: 500; color: #64748b; background: #f1f5f9; padding: 5px 15px; border-radius: 12px;"><i
+                                            class="fa-solid fa-clock"></i> Updated just now</span>
+                                </h5>
+
+                                <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+                                    <!-- Bar Chart representation -->
+                                    <div
+                                        style="flex: 2 1 400px; max-width: 100%; height: 250px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; border-bottom: 2px solid #e2e8f0; position: relative; margin-top: 30px;">
+                                        <!-- Y-Axis markers -->
+                                        <div
+                                            style="position: absolute; left: -35px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; color: #94a3b8; font-size: 0.8rem; font-weight: 600;">
+                                            <span>100</span><span>75</span><span>50</span><span>25</span>
+                                        </div>
+
+                                        <div class="bar"
+                                            style="width: 10%; background: linear-gradient(to top, #60a5fa, #bfdbfe); height: 40%; border-radius: 6px 6px 0 0; transition: height 1s ease;">
+                                        </div>
+                                        <div class="bar"
+                                            style="width: 10%; background: linear-gradient(to top, #60a5fa, #bfdbfe); height: 55%; border-radius: 6px 6px 0 0; transition: height 1s ease;">
+                                        </div>
+                                        <div class="bar"
+                                            style="width: 10%; background: linear-gradient(to top, #60a5fa, #bfdbfe); height: 35%; border-radius: 6px 6px 0 0; transition: height 1s ease;">
+                                        </div>
+                                        <div class="bar"
+                                            style="width: 10%; background: linear-gradient(to top, #3b82f6, #60a5fa); height: 85%; border-radius: 6px 6px 0 0; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); justify-content: center; display: flex; align-items: flex-start; transition: height 1s ease;">
+                                            <span
+                                                style="background: #1e40af; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; margin-top: -25px; position: absolute;">Peak</span>
+                                        </div>
+                                        <div class="bar"
+                                            style="width: 10%; background: linear-gradient(to top, #60a5fa, #bfdbfe); height: 60%; border-radius: 6px 6px 0 0; transition: height 1s ease;">
+                                        </div>
+                                        <div class="bar"
+                                            style="width: 10%; background: linear-gradient(to top, #60a5fa, #bfdbfe); height: 45%; border-radius: 6px 6px 0 0; transition: height 1s ease;">
+                                        </div>
+                                        <div class="bar"
+                                            style="width: 10%; background: linear-gradient(to top, #60a5fa, #bfdbfe); height: 30%; border-radius: 6px 6px 0 0; transition: height 1s ease;">
+                                        </div>
+
+                                        <!-- X-Axis Labels -->
+                                        <div
+                                            style="position: absolute; bottom: -25px; left: 0; right: 0; display: flex; justify-content: space-between; color: #94a3b8; font-size: 0.8rem; font-weight: 600; padding: 0 10px;">
+                                            <span>8 AM</span><span>10 AM</span><span>12 PM</span><span>2
+                                                PM</span><span>4 PM</span><span>6 PM</span><span>8 PM</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Status List -->
+                                    <div
+                                        style="flex: 1 1 300px; max-width: 100%; display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+                                        <div
+                                            style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444;">
+                                                </div>
+                                                <span style="color: #0f172a; font-weight: 600;">Emergency</span>
+                                            </div>
+                                            <span style="color: #ef4444; font-weight: bold; font-size: 0.9rem;">High
+                                                Load</span>
+                                        </div>
+
+                                        <div
+                                            style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e;">
+                                                </div>
+                                                <span style="color: #0f172a; font-weight: 600;">Cardiology</span>
+                                            </div>
+                                            <span
+                                                style="color: #64748b; font-weight: 600; font-size: 0.9rem;">Stable</span>
+                                        </div>
+
+                                        <div
+                                            style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e;">
+                                                </div>
+                                                <span style="color: #0f172a; font-weight: 600;">Orthopedics</span>
+                                            </div>
+                                            <span
+                                                style="color: #64748b; font-weight: 600; font-size: 0.9rem;">Stable</span>
+                                        </div>
+
+                                        <div
+                                            style="background: #ebf8ff; padding: 15px; border-radius: 12px; border: 1px solid #bae6fd; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: background 0.2s ease;">
+                                            <span style="color: #0284c7; font-weight: 700; font-size: 0.95rem;">View All
+                                                Departments <i class="fa-solid fa-arrow-right"
+                                                    style="margin-left: 5px;"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <style>
+                        @keyframes pulse {
+                            0% {
+                                opacity: 1;
+                                transform: scale(1);
+                            }
+
+                            50% {
+                                opacity: 0;
+                                transform: scale(1.5);
+                            }
+
+                            100% {
+                                opacity: 1;
+                                transform: scale(1);
+                            }
+                        }
+
+                        .cmd-counter {
+                            font-variant-numeric: tabular-nums;
+                        }
+
+                        .command-dashboard:hover {
+                            transform: perspective(1200px) rotateX(0deg) !important;
+                        }
+                    </style>
+                </section>
+
+                <!-- Benefits Section -->
+                <section class="section bg-light" id="benefits">
+                    <div class="container">
+                        <div class="section-header text-center">
+                            <span class="subtitle">Why Transform</span>
+                            <h2>Measurable Outcomes</h2>
+                            <p>See why top healthcare facilities trust our platform to drive better clinical and
+                                financial
+                                results.
+                            </p>
+                        </div>
+
+                        <div class="stats-grid" id="stats-counter">
+                            <div class="stat-card">
+                                <h3 class="stat-number" data-target="45">0</h3><span>%</span>
+                                <p>Reduction in Wait Times</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3 class="stat-number" data-target="99.9">0</h3><span>%</span>
+                                <p>System Uptime</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3 class="stat-number" data-target="30">0</h3><span>%</span>
+                                <p>Increase in Revenue</p>
+                            </div>
+                            <div class="stat-card live-counter">
+                                <h3 class="stat-number live-updates">1,245</h3>
+                                <p>Patients Currently Admitted</p>
+                                <div class="pulse-indicator"></div>
+                            </div>
+                        </div>
+
+                        <div class="benefits-grid mt-4">
+                            <div class="benefit-item">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                <h4>Improved Patient Care</h4>
+                                <p>Spend less time on paperwork and more time delivering quality care to patients.</p>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fa-solid fa-brain"></i>
+                                <h4>Better Decision Making</h4>
+                                <p>Data-driven insights help administration make informed operational choices.</p>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fa-solid fa-bars-progress"></i>
+                                <h4>Streamlined Operations</h4>
+                                <p>Automated workflows reduce errors and eliminate redundant manual tasks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Section -->
+                <section class="section bg-dark text-white text-center security-section">
+                    <div class="container">
+                        <h2>Enterprise-Grade Security</h2>
+                        <p class="mb-4" style="max-width: 600px; margin: 0 auto 40px;">Your patients' data is our top
+                            priority.
+                            Our
+                            platform is built with zero-trust architecture and complies with global healthcare
+                            regulations.</p>
+
+                        <div class="security-badges">
+                            <div class="sec-badge">
+                                <i class="fa-solid fa-user-lock"></i>
+                                <span>Multi-Factor Auth</span>
+                            </div>
+                            <div class="sec-badge">
+                                <i class="fa-solid fa-file-shield"></i>
+                                <span>End-to-End Encryption</span>
+                            </div>
+                            <div class="sec-badge">
+                                <i class="fa-solid fa-building-shield"></i>
+                                <span>HIPAA Compliant</span>
+                            </div>
+                            <div class="sec-badge">
+                                <i class="fa-solid fa-earth-americas"></i>
+                                <span>GDPR Ready</span>
+                            </div>
+                            <div class="sec-badge">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Automated Backups</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pricing Section -->
+                <section class="section bg-light" id="pricing">
+                    <div class="container">
+                        <div class="section-header text-center">
+                            <span class="subtitle accent-text">Transparent Plans</span>
+                            <h2>Flexible Pricing for Any Scale</h2>
+                            <p>From independent clinics to mega-hospital networks, we have a plan tailored to your exact
+                                needs.
+                            </p>
+                        </div>
+
+                        <div class="pricing-cards-container">
+                            <!-- Basic Plan -->
+                            <div class="pricing-card basic-plan">
+                                <div class="plan-header">
+                                    <h3>Clinic</h3>
+                                    <p>Essential tools for small clinics</p>
+                                </div>
+                                <div class="plan-price">
+                                    <span class="currency">₹</span><span class="amount">299</span><span
+                                        class="period">/mo</span>
+                                </div>
+                                <ul class="feature-list small">
+                                    <li><i class="fa-solid fa-check"></i> EMR / EHR Management</li>
+                                    <li><i class="fa-solid fa-check"></i> OPD & Billing</li>
+                                    <li><i class="fa-solid fa-check"></i> Patient App Access</li>
+                                    <li><i class="fa-solid fa-xmark text-muted"></i> Advanced AI Analytics</li>
+                                    <li><i class="fa-solid fa-xmark text-muted"></i> 24/7 Telephone Support</li>
+                                </ul>
+                                <a href="#" onclick="goToLandingSection('demo'); return false;"
+                                    class="btn btn-outline btn-block">Start Free Trial</a>
+                            </div>
+
+                            <!-- Pro Plan -->
+                            <div class="pricing-card pro-plan glowing-border">
+                                <div class="popular-badge">Most Popular</div>
+                                <div class="plan-header">
+                                    <h3>Hospital</h3>
+                                    <p>Full automation for mid-size hospitals</p>
+                                </div>
+                                <div class="plan-price">
+                                    <span class="currency">₹</span><span class="amount">899</span><span
+                                        class="period">/mo</span>
+                                </div>
+                                <ul class="feature-list small">
+                                    <li><i class="fa-solid fa-check"></i> Everything in Clinic</li>
+                                    <li><i class="fa-solid fa-check"></i> Ward & OT Management</li>
+                                    <li><i class="fa-solid fa-check"></i> Pharmacy & LIS Integration</li>
+                                    <li><i class="fa-solid fa-check"></i> Predictive AI Analytics</li>
+                                    <li><i class="fa-solid fa-check text-primary"></i> Priority 24/7 Support</li>
+                                </ul>
+                                <a href="#" onclick="goToLandingSection('demo'); return false;"
+                                    class="btn btn-primary btn-block">Upgrade Now</a>
+                            </div>
+
+                            <!-- Enterprise Plan -->
+                            <div class="pricing-card enterprise-plan">
+                                <div class="plan-header">
+                                    <h3>Enterprise</h3>
+                                    <p>Custom solutions for large networks</p>
+                                </div>
+                                <div class="plan-price">
+                                    <span class="amount" style="font-size: 3rem;">Custom</span>
+                                </div>
+                                <ul class="feature-list small">
+                                    <li><i class="fa-solid fa-check"></i> Unlimited Branches</li>
+                                    <li><i class="fa-solid fa-check"></i> Custom Integrations</li>
+                                    <li><i class="fa-solid fa-check"></i> Dedicated Account Manager</li>
+                                    <li><i class="fa-solid fa-check"></i> Telemedicine Kiosks</li>
+                                    <li><i class="fa-solid fa-check"></i> On-Premise Hosting Option</li>
+                                </ul>
+                                <a href="#" onclick="goToLandingSection('demo'); return false;"
+                                    class="btn btn-outline btn-block">Contact Sales</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+
+            </div> <!-- End Main Landing View -->
+
+            <!-- Dynamic Product View (Injected via JS) -->
+            <div id="dynamic-product-view" style="display: none;"></div>
+
+            <!-- Footer -->
+            <footer class="footer bg-dark-deep text-white">
+                <div class="container">
+                    <div class="footer-grid">
+                        <div class="footer-col">
+                            <a href="#" class="logo text-white">
+                                <i class="fa-solid fa-hospital-user text-primary"></i> HIMS
+                            </a>
+                            <p class="mt-4">The complete healthcare management system built for modern hospitals.</p>
+                        </div>
+                        <div class="footer-col">
+                            <h4>Product</h4>
+                            <ul>
+                                <li><a href="#" onclick="goToLandingSection('features'); return false;">Features</a>
+                                </li>
+                                <li><a href="#" onclick="goToLandingSection('modules'); return false;">Modules</a></li>
+                                <li><a href="#" onclick="goToLandingSection('ai'); return false;">AI Capabilities</a>
+                                </li>
+                                <li><a href="#" onclick="goToLandingSection('demo'); return false;">Pricing & Demo</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="footer-col">
+                            <h4>Legal</h4>
+                            <ul>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Terms of Service</a></li>
+                                <li><a href="#">HIPAA Compliance</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 HIMS Healthcare Solutions. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+
+            <!-- Voice Chat Widget -->
+            <div class="voice-widget-container" id="voiceWidgetContainer">
+                <div class="voice-orb" id="voiceOrb"></div>
+                <div class="voice-button" id="voiceChatBtn">
+                    <i class="fa-solid fa-phone" id="voiceIcon"></i>
+                    <span id="voiceText">Voice Chat</span>
+                </div>
+            </div>
+
+            <!-- Chatbot trigger -->
+            <div class="chatbot-trigger" id="chatbotBtn">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+            <!-- Scroll to Top Button -->
+            <div class="scroll-to-top" id="scrollToTopBtn" aria-label="Scroll to top">
+                <i class="fa-solid fa-arrow-up"></i>
+            </div>
+
+            <!-- Premium Free Demo Modal -->
+            <style>
+                @keyframes modalFadeIn {
+                    from {
+                        opacity: 0;
+                        transform: scale(0.95) translateY(20px);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: scale(1) translateY(0);
+                    }
+                }
+
+                .premium-modal-content {
+                    display: flex;
+                    flex-direction: row;
+                }
+
+                .modal-left-pane {
+                    flex: 1;
+                    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+                    padding: 50px 40px;
+                    color: white;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+                .modal-right-pane {
+                    flex: 1.2;
+                    padding: 50px 40px;
+                    background: #ffffff;
+                }
+
+                .modal-input-field {
+                    width: 100%;
+                    padding: 14px 16px;
+                    border: 2px solid #e2e8f0;
+                    border-radius: 10px;
+                    font-size: 1rem;
+                    outline: none;
+                    transition: border-color 0.2s, background 0.2s;
+                    background: #f8fafc;
+                }
+
+                .modal-input-field:focus {
+                    border-color: var(--primary);
+                    background: #ffffff;
+                }
+
+                @media (max-width: 768px) {
+                    .premium-modal-content {
+                        flex-direction: column !important;
+                        overflow-y: auto;
+                        max-height: 90vh;
+                    }
+
+                    .modal-left-pane {
+                        padding: 30px 20px;
+                        flex: none;
+                    }
+
+                    .modal-right-pane {
+                        padding: 30px 20px;
+                    }
+                }
+            </style>
+
+            <div id="demoModal"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.75); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+                <div class="premium-modal-content"
+                    style="background: white; border-radius: 20px; width: 95%; max-width: 900px; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); overflow: hidden; animation: modalFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;">
+                    <button onclick="document.getElementById('demoModal').style.display='none'" aria-label="Close Modal"
+                        style="position: absolute; top: 15px; right: 20px; background: rgba(241,245,249,0.8); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; color: #475569; display: flex; align-items: center; justify-content: center; z-index: 20; transition: background 0.2s;">&times;</button>
+
+                    <!-- Left Side: Branding & Trust -->
+                    <div class="modal-left-pane">
+                        <div
+                            style="position: absolute; top: -50px; left: -50px; width: 250px; height: 250px; background: rgba(255,255,255,0.08); border-radius: 50%;">
+                        </div>
+                        <div
+                            style="position: absolute; bottom: -80px; right: -50px; width: 300px; height: 300px; background: rgba(255,255,255,0.05); border-radius: 50%;">
+                        </div>
+
+                        <div style="position: relative; z-index: 2; margin-bottom: 40px;">
+                            <span
+                                style="background: rgba(255,255,255,0.2); font-size: 0.85rem; padding: 6px 14px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;">100%
+                                Free Trial</span>
+                            <h2
+                                style="font-size: 2.2rem; font-weight: 700; margin-top: 15px; margin-bottom: 20px; line-height: 1.2;">
+                                Elevate Your Hospital Standard</h2>
+                            <p style="font-size: 1.05rem; opacity: 0.9; line-height: 1.6;">Get a personalized product
+                                walkthrough of HIMS and see how we streamline complex healthcare operations.</p>
+                        </div>
+
+                        <div style="position: relative; z-index: 2;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                                <div
+                                    style="background: rgba(255,255,255,0.2); padding: 12px; border-radius: 12px; display:flex; align-items:center; justify-content:center;">
+                                    <i class="fa-solid fa-hospital-user" style="font-size: 1.4rem;"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin:0; font-size: 1.1rem; font-weight: 600;">500+ Top Hospitals</h4>
+                                    <span style="font-size: 0.9rem; opacity: 0.85;">Trust HIMS worldwide</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div
+                                    style="background: rgba(255,255,255,0.2); padding: 12px; border-radius: 12px; display:flex; align-items:center; justify-content:center;">
+                                    <i class="fa-solid fa-headset" style="font-size: 1.4rem;"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin:0; font-size: 1.1rem; font-weight: 600;">24/7 Dedicated Support
+                                    </h4>
+                                    <span style="font-size: 0.9rem; opacity: 0.85;">Your personal onboard manager</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Form -->
+                    <div class="modal-right-pane">
+                        <h3 style="margin-bottom: 8px; font-size: 1.8rem; color: var(--dark); font-weight: 700;">Request
+                            Free Demo</h3>
+                        <p style="color: #64748b; margin-bottom: 30px; font-size: 0.95rem;">No credit card required.
+                            Setup takes minutes.</p>
+
+                        <form
+                            onsubmit="event.preventDefault(); alert('Demo Requested Successfully! We will contact you soon.'); document.getElementById('demoModal').style.display='none'">
+                            <div style="margin-bottom: 20px;">
+                                <label
+                                    style="display: block; margin-bottom: 8px; color: #334155; font-size: 0.9rem; font-weight: 600;">Full
+                                    Name</label>
+                                <input type="text" class="modal-input-field" placeholder="Dr. John Doe" required>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label
+                                    style="display: block; margin-bottom: 8px; color: #334155; font-size: 0.9rem; font-weight: 600;">Work
+                                    Email Address</label>
+                                <input type="email" class="modal-input-field" placeholder="john@hospital.com" required>
+                            </div>
+                            <div style="margin-bottom: 30px;">
+                                <label
+                                    style="display: block; margin-bottom: 8px; color: #334155; font-size: 0.9rem; font-weight: 600;">Direct
+                                    Mobile Number</label>
+                                <input class="demo-phone-input modal-input-field" type="tel" pattern="[0-9]{10}"
+                                    maxlength="10" title="Please enter exactly 10 digits" placeholder="e.g. 9876543210"
+                                    required>
+                            </div>
+                            <button type="submit" class="btn btn-primary"
+                                style="width: 100%; padding: 16px; border: none; border-radius: 10px; cursor: pointer; font-size: 1.1rem; font-weight: 600; box-shadow: 0 10px 20px rgba(249, 115, 22, 0.25); transition: transform 0.2s, box-shadow 0.2s;"
+                                onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 15px 25px rgba(249, 115, 22, 0.4)'"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px rgba(249, 115, 22, 0.25)'">
+                                Schedule My Demo <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+                            </button>
+                            <div
+                                style="text-align: center; margin-top: 20px; font-size: 0.85rem; color: #94a3b8; display:flex; align-items:center; justify-content:center; gap: 6px;">
+                                <i class="fa-solid fa-lock"></i> Your information is secure and encrypted.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABDM Modal -->
+            <div id="abdmModal"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+                <div
+                    style="background: white; border-radius: 20px; width: 95%; max-width: 1000px; height: 90vh; max-height: 800px; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); overflow-y: auto; overflow-x: hidden; animation: modalFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;">
+                    <button onclick="closeAbdmModal()" aria-label="Close Modal"
+                        style="position: absolute; top: 15px; right: 20px; background: rgba(0,0,0,0.1); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; color: #475569; display: flex; align-items: center; justify-content: center; z-index: 20; transition: background 0.2s;">&times;</button>
+
+                    <section
+                        style="position: relative; padding: 60px 40px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">
+                        <div
+                            style="position: absolute; top: 0; right: 0; width: 60%; height: 100%; opacity: 0.15; background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000'); background-size: cover; background-position: center; mix-blend-mode: overlay;">
+                        </div>
+                        <div id="featureModalBgText"
+                            style="position: absolute; bottom: -20px; right: 5%; font-size: 6rem; font-weight: 900; color: rgba(255,255,255,0.04); line-height: 1; pointer-events: none; white-space: nowrap; font-family: sans-serif;">
+                            आयुष्मान भारत</div>
+
+                        <div
+                            style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+
+                            <div style="flex: 1.2; min-width: 320px;">
+                                <h2 id="featureModalTitle"
+                                    style="color: white; font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2;">
+                                    Ayushman Bharat Digital Mission!</h2>
+                                <p id="featureModalDesc"
+                                    style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 30px; line-height: 1.6;">
+                                    Ayushman Bharat's digital mission is transforming healthcare access with digital
+                                    innovation. Explore here for insights into its implementation, impact, and ongoing
+                                    developments shaping the nation's healthcare landscape.</p>
+
+                                <div id="featureModalFormContainer"
+                                    style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+
+                                </div>
+                            </div>
+
+                            <div
+                                style="flex: 1; min-width: 250px; display: flex; justify-content: center; position: relative;">
+                                <img id="featureModalImg"
+                                    src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80"
+                                    alt="Doctor Digital Health"
+                                    style="max-width: 100%; height: auto; border-radius: 16px; border: 3px solid rgba(255, 255, 255, 0.1);">
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section style="padding: 40px; background: #f8fafc; text-align: center;">
+                        <h3 style="font-size: 1.8rem; color: #0f172a; margin-bottom: 15px;">Seamless Integration with
+                            ABDM</h3>
+                        <p style="color: #475569; font-size: 1rem; max-width: 700px; margin: 0 auto; line-height: 1.6;">
+                            Our platform natively connects with the Ayushman Bharat Digital Mission, allowing your
+                            facility to generate ABHA IDs, link health records, and participate in India's digital
+                            health ecosystem effortlessly.</p>
+                    </section>
+
+                </div>
+            </div>
+
+            <script>
+                const featureData = {
+                    abdm: {
+                        title: "Ayushman Bharat Digital Mission!",
+                        desc: "Ayushman Bharat's digital mission is transforming healthcare access with digital innovation. Explore here for insights into its implementation, impact, and ongoing developments shaping the nation's healthcare landscape.",
+                        img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80",
+                        bgText: "आयुष्मान भारत",
+                        formHtml: `
+                            <form onsubmit="event.preventDefault(); alert('ABDM Info Request Submitted!'); closeAbdmModal();" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <input type="text" placeholder="Doctor/Hospital Name" style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <select style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem; color: #64748b;" required>
+                                    <option value="" disabled selected>Speciality</option>
+                                    <option>Cardiology</option>
+                                    <option>General Physician</option>
+                                    <option>Other</option>
+                                </select>
+                                <input type="tel" placeholder="🇮🇳 Mobile Number" style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <input type="email" placeholder="Email ID" style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <textarea placeholder="How can we help with ABDM?" rows="2" style="grid-column: span 2; width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem; resize: none;"></textarea>
+                                <div style="grid-column: span 2; display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" id="privacyAbdm" required style="cursor: pointer;">
+                                    <label for="privacyAbdm" style="font-size: 0.8rem; color: #64748b; cursor: pointer;">I agree to the Privacy Policy.</label>
+                                </div>
+                                <div style="grid-column: span 2; display: flex; gap: 10px; margin-top: 5px;">
+                                    <button type="button" onclick="closeAbdmModal()" style="flex: 1; background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'"><i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i> Go Back</button>
+                                    <button type="submit" style="flex: 2; background: #2563eb; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563eb'">Get ABDM Info</button>
+                                </div>
+                            </form>`
+                    },
+                    abha: {
+                        title: "Create Your ABHA ID",
+                        desc: "Ayushman Bharat Health Account (ABHA) is a hassle-free method of accessing and sharing your health records digitally. Start creating your unique health identity today.",
+                        img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80",
+                        bgText: "ABHA ID",
+                        formHtml: `
+                            <form onsubmit="event.preventDefault(); alert('ABHA Generation Request Sent!'); closeAbdmModal();" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <input type="text" placeholder="Patient Full Name" style="grid-column: span 2; width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <input type="tel" placeholder="🇮🇳 Mobile Number (Aadhaar linked)" style="grid-column: span 2; width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <input type="text" placeholder="Aadhaar Number (Optional)" style="grid-column: span 2; width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;">
+                                <div style="grid-column: span 2; display: flex; align-items: center; gap: 8px; margin-top: 5px;">
+                                    <input type="checkbox" id="consentAbha" required style="cursor: pointer;">
+                                    <label for="consentAbha" style="font-size: 0.8rem; color: #64748b; cursor: pointer;">I provide my consent to generate my ABHA ID.</label>
+                                </div>
+                                <div style="grid-column: span 2; display: flex; gap: 10px; margin-top: 5px;">
+                                    <button type="button" onclick="closeAbdmModal()" style="flex: 1; background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'"><i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i> Go Back</button>
+                                    <button type="submit" style="flex: 2; background: #ea580c; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#c2410c'" onmouseout="this.style.background='#ea580c'">Generate ABHA ID</button>
+                                </div>
+                            </form>`
+                    },
+                    pmjay: {
+                        title: "Pradhan Mantri Jan Arogya Yojana",
+                        desc: "PM-JAY is the world’s largest health insurance/assurance scheme fully financed by the government. Check your eligibility and register your hospital seamlessly.",
+                        img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=800&q=80",
+                        bgText: "PM-JAY",
+                        formHtml: `
+                            <form onsubmit="event.preventDefault(); alert('PMJAY Registration Request Sent!'); closeAbdmModal();" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <input type="text" placeholder="Hospital/Clinic Name" style="grid-column: span 2; width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <input type="text" placeholder="Hospital Registration No." style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <select style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem; color: #64748b;" required>
+                                    <option value="" disabled selected>Select State</option>
+                                    <option>Maharashtra</option>
+                                    <option>Gujarat</option>
+                                    <option>Delhi</option>
+                                    <option>Other</option>
+                                </select>
+                                <input type="tel" placeholder="Contact Mobile" style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <input type="email" placeholder="Official Email" style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <div style="grid-column: span 2; display: flex; gap: 10px; margin-top: 10px;">
+                                    <button type="button" onclick="closeAbdmModal()" style="flex: 1; background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'"><i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i> Go Back</button>
+                                    <button type="submit" style="flex: 2; background: #059669; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#047857'" onmouseout="this.style.background='#059669'">Register for PM-JAY</button>
+                                </div>
+                            </form>`
+                    },
+                    dhis: {
+                        title: "Digital Health Information System",
+                        desc: "DHIS provides a robust framework for managing health data, ensuring secure storage, interoperability, and easy retrieval of patient records across the healthcare ecosystem.",
+                        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+                        bgText: "DHIS",
+                        formHtml: `
+                            <form onsubmit="event.preventDefault(); alert('DHIS Inquiry Sent!'); closeAbdmModal();" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <input type="text" placeholder="Organization / Trust Name" style="grid-column: span 2; width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <select style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem; color: #64748b;" required>
+                                    <option value="" disabled selected>Current EMR System</option>
+                                    <option>None (Paper based)</option>
+                                    <option>Using HIMS</option>
+                                    <option>Other Software</option>
+                                </select>
+                                <input type="number" placeholder="Number of Beds" style="width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <input type="tel" placeholder="Mobile Number" style="grid-column: span 2; width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <input type="email" placeholder="Email ID" style="grid-column: span 2; width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;" required>
+                                <div style="grid-column: span 2; display: flex; gap: 10px; margin-top: 10px;">
+                                    <button type="button" onclick="closeAbdmModal()" style="flex: 1; background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'"><i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i> Go Back</button>
+                                    <button type="submit" style="flex: 2; background: #9333ea; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#7e22ce'" onmouseout="this.style.background='#9333ea'">Request DHIS Setup</button>
+                                </div>
+                            </form>`
+                    }
+                };
+
+                function openFeatureModal(type) {
+                    const data = featureData[type];
+                    if (data) {
+                        document.getElementById('featureModalTitle').innerText = data.title;
+                        document.getElementById('featureModalDesc').innerText = data.desc;
+                        document.getElementById('featureModalImg').src = data.img;
+                        document.getElementById('featureModalBgText').innerText = data.bgText;
+                        document.getElementById('featureModalFormContainer').innerHTML = data.formHtml;
+                    }
+                    document.getElementById('abdmModal').style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    if (mobileMenu && mobileMenu.classList.contains('active')) {
+                        document.getElementById('hamburgerBtn').click();
+                    }
+                }
+                function closeAbdmModal() {
+                    document.getElementById('abdmModal').style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+
+                function openBrochure() {
+                    document.getElementById('brochureView').style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+                function closeBrochure() {
+                    document.getElementById('brochureView').style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+                function scrollToBrochurePage(id) {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        document.getElementById('brochureView').scrollTo({
+                            top: el.offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+
+                // --- Feature Detail Modals Data ---
+                const featureDetails = {
+                    unified: {
+                        badge: "Unified Solution",
+                        titleLeft: "One Platform.<br>Infinite Possibilities.",
+                        centerIcon: "fa-hospital",
+                        floats: ["fa-pills", "fa-flask", "fa-file-invoice-dollar", "fa-user-doctor"],
+                        titleRight: "Break down healthcare silos instantly.",
+                        desc: "Stop using fragmented software for different hospital departments. Our unified platform seamlessly connects OP/IP billing, lab diagnostics, pharmacy inventory, and EMR into one intelligent dashboard.",
+                        points: [
+                            "No Data Duplication & Zero Manual Entries",
+                            "Instant Cross-Department Information Flow",
+                            "Centralized Billing & Interconnected EMR"
+                        ],
+                        btnText: "Experience Synergy Now"
+                    },
+                    cloud: {
+                        badge: "Cloud Architecture",
+                        titleLeft: "Anywhere.<br>Anytime Access.",
+                        centerIcon: "fa-cloud",
+                        floats: ["fa-server", "fa-mobile-screen", "fa-laptop", "fa-wifi"],
+                        titleRight: "True mobility for healthcare experts.",
+                        desc: "Hosted on enterprise-grade cloud servers with 99.9% guaranteed uptime. Access patient records remotely through secure encrypted channels whether you are at the clinic or traveling.",
+                        points: [
+                            "Automated Real-time Backups",
+                            "Zero Local Server Maintenance Costs",
+                            "Global Secure Accessibility"
+                        ],
+                        btnText: "Explore Cloud Reliability"
+                    },
+                    crm: {
+                        badge: "Patient CRM",
+                        titleLeft: "Better Care.<br>Better Relations.",
+                        centerIcon: "fa-users",
+                        floats: ["fa-comment-medical", "fa-envelope-open-text", "fa-ranking-star", "fa-heart-pulse"],
+                        titleRight: "Build lasting loyalty with your patients.",
+                        desc: "Automate your patient journey from booking to post-discharge care. Send automated WhatsApp reminders, feedback forms, and health tips to keep your patients engaged and compliant.",
+                        points: [
+                            "Automated WhatsApp & SMS Reminders",
+                            "Integrated Feedback Collection",
+                            "Custom Health Campaigns"
+                        ],
+                        btnText: "Boost Patient Loyalty"
+                    },
+                    cost: {
+                        badge: "Cost Efficiency",
+                        titleLeft: "Optimize.<br>Maximize ROI.",
+                        centerIcon: "fa-chart-line",
+                        floats: ["fa-money-bill-trend-up", "fa-chart-pie", "fa-arrow-trend-down", "fa-wallet"],
+                        titleRight: "Reduce overheads intelligently.",
+                        desc: "Identify revenue leakages and optimize workforce allocation. Our AI-driven analytics help you understand where your expenses are going and automatically suggests resource-saving workflows.",
+                        points: [
+                            "Detailed Revenue Leakage Reports",
+                            "Automated Inventory Optimization",
+                            "ROI-Focused Analytics Dashboard"
+                        ],
+                        btnText: "View Financial Features"
+                    },
+                    secure: {
+                        badge: "Data Security",
+                        titleLeft: "Uncompromised.<br>Total Security.",
+                        centerIcon: "fa-shield-halved",
+                        floats: ["fa-lock", "fa-key", "fa-fingerprint", "fa-file-shield"],
+                        titleRight: "Bank-grade security for medical data.",
+                        desc: "Your patients' health information is sacred. We use end-to-end 256-bit encryption, role-based strict access controls, and daily automated audits to ensure compliance with global data protection laws.",
+                        points: [
+                            "HIPAA & GDPR Compliant Infrastructure",
+                            "Role-Based Access Control (RBAC)",
+                            "Continuous Security Auditing"
+                        ],
+                        btnText: "See Security Protocols"
+                    },
+                    emr: {
+                        badge: "EMR System",
+                        titleLeft: "Complete.<br>Digital History.",
+                        centerIcon: "fa-file-medical",
+                        floats: ["fa-notes-medical", "fa-x-ray", "fa-prescription-bottle", "fa-stethoscope"],
+                        titleRight: "360° view of patient health.",
+                        desc: "A robust Electronic Medical Record system that works exactly the way doctors think. Fast prescription templates, built-in ICD-10 coding, and seamless integration with the pharmacy and laboratory.",
+                        points: [
+                            "1-Click Smart Prescriptions",
+                            "Integrated Lab & Radiology Results",
+                            "Patient Portal Sync"
+                        ],
+                        btnText: "Try Digital EMR"
+                    }
+                };
+
+                function openFeatureDetailModal(type) {
+                    const data = featureDetails[type];
+                    if (!data) return;
+
+                    document.getElementById('fdBadge').innerHTML = data.badge;
+                    document.getElementById('fdTitleLeft').innerHTML = data.titleLeft;
+                    document.getElementById('fdTitleRight').innerHTML = data.titleRight;
+                    document.getElementById('fdDesc').innerHTML = data.desc;
+
+                    document.getElementById('fdCenterIcon').className = `fa-solid ${data.centerIcon}`;
+                    document.getElementById('fdFloat1').className = `fa-solid ${data.floats[0]}`;
+                    document.getElementById('fdFloat2').className = `fa-solid ${data.floats[1]}`;
+                    document.getElementById('fdFloat3').className = `fa-solid ${data.floats[2]}`;
+                    document.getElementById('fdFloat4').className = `fa-solid ${data.floats[3]}`;
+
+                    document.getElementById('fdPoint1').innerHTML = data.points[0];
+                    document.getElementById('fdPoint2').innerHTML = data.points[1];
+                    document.getElementById('fdPoint3').innerHTML = data.points[2];
+
+                    document.getElementById('fdBtnText').innerHTML = data.btnText;
+
+                    const modal = document.getElementById('unifiedModal');
+                    modal.style.display = 'flex';
+                    void modal.offsetWidth; // Trigger reflow
+                    modal.classList.add('unified-modal-active');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeUnifiedSolutionModal() {
+                    const modal = document.getElementById('unifiedModal');
+                    modal.classList.remove('unified-modal-active');
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = '';
+                    }, 400);
+                }
+            </script>
+
+            <!-- Unified Solution Modal -->
+            <style>
+                @keyframes rotateGradient {
+                    0% {
+                        transform: rotate(0deg);
+                    }
+
+                    100% {
+                        transform: rotate(360deg);
+                    }
+                }
+
+                @keyframes pulseNode {
+                    0% {
+                        transform: scale(1);
+                        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+                    }
+
+                    50% {
+                        transform: scale(1.05);
+                        box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+                    }
+
+                    100% {
+                        transform: scale(1);
+                        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+                    }
+                }
+
+                @keyframes floatIcon {
+                    0% {
+                        transform: translateY(0);
+                    }
+
+                    100% {
+                        transform: translateY(-10px);
+                    }
+                }
+
+                .unified-modal-active {
+                    opacity: 1 !important;
+                }
+
+                .unified-modal-active .unified-modal-content {
+                    transform: scale(1) translateY(0) !important;
+                }
+            </style>
+
+            <div id="unifiedModal"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.7); z-index: 25000; align-items: center; justify-content: center; backdrop-filter: blur(12px); opacity: 0; transition: opacity 0.4s ease;">
+                <div class="unified-modal-content"
+                    style="background: linear-gradient(145deg, #ffffff, #f8fafc); border-radius: 30px; width: 90%; max-width: 900px; position: relative; box-shadow: 0 40px 100px -20px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.8); overflow: hidden; transform: scale(0.9) translateY(20px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-wrap: wrap;">
+
+                    <button onclick="closeUnifiedSolutionModal()" aria-label="Close"
+                        style="position: absolute; top: 20px; right: 20px; background: #f1f5f9; border: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; color: #475569; z-index: 10; transition: 0.3s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i
+                            class="fa-solid fa-xmark"></i></button>
+
+                    <!-- Left: Graphic/Visual -->
+                    <div
+                        style="flex: 1; min-width: 320px; background: linear-gradient(135deg, #f97316 0%, #fb923c 100%); padding: 50px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                        <div
+                            style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); animation: rotateGradient 20s linear infinite;">
+                        </div>
+
+                        <h2 id="fdTitleLeft"
+                            style="color: white; font-family: 'Outfit', sans-serif; font-size: 3rem; line-height: 1.1; margin-bottom: 30px; position: relative; z-index: 2;">
+                            One Platform.<br>Infinite Possibilities.</h2>
+
+                        <div
+                            style="position: relative; z-index: 2; width: 100%; height: 200px; display: flex; justify-content: center; align-items: center;">
+                            <div
+                                style="width: 80px; height: 80px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #f97316; box-shadow: 0 0 30px rgba(255,255,255,0.5); z-index: 3; animation: pulseNode 2s infinite;">
+                                <i id="fdCenterIcon" class="fa-solid fa-hospital"></i>
+                            </div>
+                            <div
+                                style="position: absolute; width: 100%; height: 2px; background: rgba(255,255,255,0.3); z-index: 1;">
+                            </div>
+                            <div
+                                style="position: absolute; width: 2px; height: 100%; background: rgba(255,255,255,0.3); z-index: 1;">
+                            </div>
+                            <div
+                                style="position: absolute; top: 10%; left: 15%; width: 45px; height: 45px; background: rgba(255,255,255,0.2); border-radius: 50%; backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: white; animation: floatIcon 3s ease-in-out infinite alternate;">
+                                <i id="fdFloat1" class="fa-solid fa-pills"></i>
+                            </div>
+                            <div
+                                style="position: absolute; top: 10%; right: 15%; width: 45px; height: 45px; background: rgba(255,255,255,0.2); border-radius: 50%; backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: white; animation: floatIcon 3s ease-in-out infinite alternate-reverse;">
+                                <i id="fdFloat2" class="fa-solid fa-flask"></i>
+                            </div>
+                            <div
+                                style="position: absolute; bottom: 10%; left: 15%; width: 45px; height: 45px; background: rgba(255,255,255,0.2); border-radius: 50%; backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: white; animation: floatIcon 3.5s ease-in-out infinite alternate;">
+                                <i id="fdFloat3" class="fa-solid fa-file-invoice-dollar"></i>
+                            </div>
+                            <div
+                                style="position: absolute; bottom: 10%; right: 15%; width: 45px; height: 45px; background: rgba(255,255,255,0.2); border-radius: 50%; backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: white; animation: floatIcon 3.5s ease-in-out infinite alternate-reverse;">
+                                <i id="fdFloat4" class="fa-solid fa-user-doctor"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Content -->
+                    <div
+                        style="flex: 1; min-width: 320px; padding: 50px 40px; background: white; display: flex; flex-direction: column; justify-content: center;">
+                        <div style="margin-bottom: 20px;"><span id="fdBadge"
+                                style="background: #fff7ed; color: #ea580c; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; font-family: 'Outfit'; letter-spacing: 1px; text-transform: uppercase;">Unified
+                                Solution</span></div>
+                        <h3 id="fdTitleRight"
+                            style="font-family: 'Outfit', sans-serif; font-size: 2rem; color: #0f172a; margin-bottom: 15px; line-height: 1.2;">
+                            Break down healthcare silos instantly.</h3>
+                        <p id="fdDesc" style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 25px;">
+                            Stop using fragmented software for different hospital departments. Our unified platform
+                            seamlessly connects OP/IP billing, lab diagnostics, pharmacy inventory, and EMR into one
+                            intelligent dashboard.</p>
+
+                        <ul style="list-style: none; margin-bottom: 35px; color: #334155; padding: 0;">
+                            <li
+                                style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 12px; font-weight: 500;">
+                                <i class="fa-solid fa-circle-check"
+                                    style="color: #10b981; font-size: 1.2rem; margin-top: 2px;"></i> <span
+                                    id="fdPoint1">No Data Duplication & Zero Manual Entries</span>
+                            </li>
+                            <li
+                                style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 12px; font-weight: 500;">
+                                <i class="fa-solid fa-circle-check"
+                                    style="color: #10b981; font-size: 1.2rem; margin-top: 2px;"></i> <span
+                                    id="fdPoint2">Instant Cross-Department Information Flow</span>
+                            </li>
+                            <li
+                                style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 12px; font-weight: 500;">
+                                <i class="fa-solid fa-circle-check"
+                                    style="color: #10b981; font-size: 1.2rem; margin-top: 2px;"></i> <span
+                                    id="fdPoint3">Centralized Billing & Interconnected EMR</span>
+                            </li>
+                        </ul>
+
+                        <button onclick="closeUnifiedSolutionModal(); goToLandingSection('demo');"
+                            style="background: #f97316; color: white; border: none; padding: 16px 30px; border-radius: 12px; font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px -5px rgba(249, 115, 22, 0.4); width: 100%; display: flex; justify-content: center; align-items: center;"
+                            onmouseover="this.style.transform='translateY(-2px)';"
+                            onmouseout="this.style.transform='translateY(0)';"><span id="fdBtnText">Experience Synergy
+                                Now</span> <i class="fa-solid fa-arrow-right" style="margin-left: 10px;"></i></button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Brochure Overlay Styles & HTML -->
+            <style>
+                #brochureView {
+                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    background-color: #f8fafc;
+                    color: #334155;
+                    line-height: 1.6;
+                }
+
+                #brochureView .brochure-page {
+                    min-height: 100vh;
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 80px 5%;
+                    position: relative;
+                }
+
+                #brochureView .brochure-container {
+                    max-width: 1200px;
+                    width: 100%;
+                    position: relative;
+                    z-index: 2;
+                }
+
+                #brochureView h1,
+                #brochureView h2,
+                #brochureView h3,
+                #brochureView h4 {
+                    font-family: 'Outfit', sans-serif;
+                    color: #0f172a;
+                }
+
+                .brochure-nav-overlay {
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: rgba(255, 255, 255, 0.95);
+                    backdrop-filter: blur(10px);
+                    padding: 15px 30px;
+                    border-radius: 50px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                    display: flex;
+                    gap: 20px;
+                    z-index: 20100;
+                    border: 1px solid rgba(255, 255, 255, 0.8);
+                    align-items: center;
+                }
+
+                .brochure-nav-overlay button {
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    font-family: 'Outfit', sans-serif;
+                    font-weight: 600;
+                    color: #0f172a;
+                    font-size: 0.95rem;
+                    transition: color 0.3s;
+                }
+
+                .brochure-nav-overlay button:hover {
+                    color: #2563eb;
+                }
+
+                .brochure-nav-overlay .btn-close-overlay {
+                    background: #ef4444 !important;
+                    color: white !important;
+                    padding: 8px 20px;
+                    border-radius: 20px;
+                }
+
+                #brochureView .cover-page {
+                    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+                    overflow: hidden;
+                    text-align: center;
+                }
+
+                #brochureView .cover-bg-shape {
+                    position: absolute;
+                    background: linear-gradient(45deg, #2563eb, #0ea5e9);
+                    opacity: 0.05;
+                    border-radius: 50%;
+                }
+
+                #brochureView .cover-page h1 {
+                    font-size: 5rem;
+                    font-weight: 800;
+                    line-height: 1.1;
+                    margin-bottom: 20px;
+                    background: linear-gradient(to right, #1e40af, #2563eb);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                }
+
+                #brochureView .cover-page p {
+                    font-size: 1.5rem;
+                    color: #475569;
+                    max-width: 800px;
+                    margin: 0 auto 40px;
+                }
+
+                #brochureView .cover-image-container {
+                    max-width: 900px;
+                    margin: 0 auto;
+                    position: relative;
+                    transform: perspective(1000px) rotateX(5deg);
+                    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+                    border-radius: 20px;
+                    overflow: hidden;
+                    border: 8px solid white;
+                }
+
+                #brochureView .cover-image-container img {
+                    width: 100%;
+                    display: block;
+                }
+
+                #brochureView .modules-page {
+                    background: white;
+                }
+
+                #brochureView .section-title {
+                    text-align: center;
+                    font-size: 3rem;
+                    margin-bottom: 60px;
+                }
+
+                #brochureView .module-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: 30px;
+                }
+
+                #brochureView .module-card {
+                    background: #f8fafc;
+                    padding: 40px;
+                    border-radius: 24px;
+                    text-align: left;
+                    transition: transform 0.3s, box-shadow 0.3s;
+                    border: 1px solid #e2e8f0;
+                }
+
+                #brochureView .module-card:hover {
+                    transform: translateY(-10px);
+                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+                    background: white;
+                    border-color: #2563eb;
+                }
+
+                #brochureView .module-icon {
+                    font-size: 2.5rem;
+                    color: #2563eb;
+                    margin-bottom: 25px;
+                    display: inline-block;
+                    background: #eff6ff;
+                    padding: 20px;
+                    border-radius: 20px;
+                }
+
+                #brochureView .module-card h3 {
+                    font-size: 1.5rem;
+                    margin-bottom: 15px;
+                }
+
+                #brochureView .stats-page {
+                    background: #0f172a;
+                    color: white;
+                    text-align: center;
+                }
+
+                #brochureView .stats-page .section-title {
+                    color: white;
+                }
+
+                #brochureView .stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 40px;
+                    margin-top: 60px;
+                }
+
+                #brochureView .stat-item h2 {
+                    font-size: 4rem;
+                    color: #0ea5e9;
+                    margin-bottom: 10px;
+                }
+
+                #brochureView .stat-item p {
+                    font-size: 1.1rem;
+                    color: #94a3b8;
+                }
+
+                #brochureView .back-cover {
+                    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+                    color: white;
+                    text-align: center;
+                }
+
+                #brochureView .back-cover h1 {
+                    color: white;
+                    font-size: 4rem;
+                    margin-bottom: 30px;
+                }
+
+                #brochureView .btn-action {
+                    display: inline-block;
+                    background: white;
+                    color: #1e40af;
+                    padding: 18px 40px;
+                    border-radius: 50px;
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    text-decoration: none;
+                    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+                    transition: transform 0.3s;
+                    cursor: pointer;
+                    border: none;
+                }
+
+                #brochureView .btn-action:hover {
+                    transform: scale(1.05);
+                }
+
+                @media (max-width: 900px) {
+                    #brochureView .stats-grid {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+
+                    #brochureView .cover-page h1 {
+                        font-size: 3.5rem;
+                    }
+
+                    #brochureView .cover-page p {
+                        font-size: 1.2rem;
+                    }
+
+                    .brochure-nav-overlay {
+                        width: 90%;
+                        justify-content: space-between;
+                        padding: 10px 20px;
+                    }
+
+                    .brochure-nav-overlay button.nav-link {
+                        display: none;
+                    }
+                }
+
+                @media (max-width: 600px) {
+                    #brochureView .stats-grid {
+                        grid-template-columns: 1fr;
+                    }
+
+                    #brochureView .section-title {
+                        font-size: 2.2rem;
+                    }
+                }
+            </style>
+
+            <div id="brochureView"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: white; z-index: 20000; overflow-y: auto; overflow-x: hidden;">
+                <nav class="brochure-nav-overlay">
+                    <button onclick="closeBrochure()" class="btn-close-overlay"><i class="fa-solid fa-arrow-left"></i>
+                        Close</button>
+                    <button class="nav-link" onclick="scrollToBrochurePage('b-modules')">Modules</button>
+                    <button class="nav-link" onclick="scrollToBrochurePage('b-stats')">Why Us</button>
+                    <button class="nav-link" onclick="scrollToBrochurePage('b-contact')">Get Started</button>
+                    <button onclick="window.print()"><i class="fa-solid fa-print"></i> Save PDF</button>
+                </nav>
+
+                <!-- Page 1: Cover -->
+                <div class="brochure-page cover-page" id="b-cover">
+                    <div class="cover-bg-shape" style="width: 800px; height: 800px; top: -200px; left: -200px;"></div>
+                    <div class="cover-bg-shape" style="width: 600px; height: 600px; bottom: -100px; right: -100px;">
+                    </div>
+                    <div class="brochure-container">
+                        <span
+                            style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #2563eb; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; display: block;">Official
+                            Digital Brochure 2026</span>
+                        <h1>The Future of<br>Hospital Management</h1>
+                        <p>A unified ecosystem unifying clinical, operational, and financial workflows to deliver
+                            exceptional patient care.</p>
+                        <div class="cover-image-container">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80"
+                                alt="HIMS Dashboard Interface Preview">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 2: Modules -->
+                <div class="brochure-page modules-page" id="b-modules">
+                    <div class="brochure-container">
+                        <h2 class="section-title">Comprehensive Modules</h2>
+                        <div class="module-grid">
+                            <div class="module-card">
+                                <i class="fa-solid fa-laptop-medical module-icon"></i>
+                                <h3>Electronic Medical Records (EMR)</h3>
+                                <p>Secure, centralized repository for all patient health data, facilitating quick access
+                                    and seamless sharing among authorized medical professionals.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-calendar-check module-icon"></i>
+                                <h3>Appointment Scheduling</h3>
+                                <p>Efficiently manage doctor availability, minimize patient wait times, and automate
+                                    reminders through SMS and WhatsApp.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-file-invoice-dollar module-icon"></i>
+                                <h3>Billing & Insurance</h3>
+                                <p>Automated invoicing and insurance claim processing to ensure faster revenue cycles
+                                    with zero manual errors.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-flask-vial module-icon"></i>
+                                <h3>Laboratory Information (LIMS)</h3>
+                                <p>Track samples with barcodes, automate analyzer integration, and deliver instant
+                                    digital test reports directly to patients.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-pills module-icon"></i>
+                                <h3>Pharmacy System</h3>
+                                <p>Real-time drug inventory management, intelligent restocking alerts, and seamless
+                                    integration with e-prescriptions.</p>
+                            </div>
+                            <div class="module-card">
+                                <i class="fa-solid fa-robot module-icon"></i>
+                                <h3>AI Doctor Copilot</h3>
+                                <p>Assists physicians by providing instant clinical insights derived from patient
+                                    history ensuring safer prescriptions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 3: Stats -->
+                <div class="brochure-page stats-page" id="b-stats">
+                    <div class="brochure-container">
+                        <h2 class="section-title">Trusted by the Best</h2>
+                        <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto; color: #cbd5e1;">Our platform
+                            scales effortlessly. Here is the impact we've made across healthcare organizations globally.
+                        </p>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <h2>500+</h2>
+                                <p>Hospitals & Clinics</p>
+                            </div>
+                            <div class="stat-item">
+                                <h2>2M+</h2>
+                                <p>Patients Managed</p>
+                            </div>
+                            <div class="stat-item">
+                                <h2>99.9%</h2>
+                                <p>Uptime & Reliability</p>
+                            </div>
+                            <div class="stat-item">
+                                <h2>24/7</h2>
+                                <p>Dedicated Support</p>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top: 80px; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; opacity: 0.5;">
+                            <i class="fa-solid fa-hospital" style="font-size: 3rem;"></i>
+                            <i class="fa-solid fa-clinic-medical" style="font-size: 3rem;"></i>
+                            <i class="fa-solid fa-house-medical" style="font-size: 3rem;"></i>
+                            <i class="fa-solid fa-building-user" style="font-size: 3rem;"></i>
+                            <i class="fa-solid fa-user-nurse" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 4: CTA -->
+                <div class="brochure-page back-cover" id="b-contact">
+                    <div class="brochure-container">
+                        <i class="fa-solid fa-hospital-user" style="font-size: 5rem; margin-bottom: 30px;"></i>
+                        <h1>Ready to transform<br>your hospital?</h1>
+                        <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px;">Join the digital healthcare
+                            revolution with HIMS.</p>
+                        <button onclick="closeBrochure()" class="btn-action">Return to Website</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scripts -->
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+            <script src="script.js"></script>
+</body>
+
+</html>
